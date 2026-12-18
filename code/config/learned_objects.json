@@ -1,0 +1,84 @@
+{
+  "objects": {
+    "food_can": {
+      "aliases": [
+        "tin_can",
+        "soup_can",
+        "metal_can",
+        "food_tin"
+      ],
+      "parts": {
+        "body": [
+          "can",
+          "side",
+          "wrapper",
+          "label"
+        ],
+        "top_lid": [
+          "top",
+          "lid",
+          "rim",
+          "pull_tab"
+        ],
+        "bottom_base": [
+          "bottom",
+          "base",
+          "foot",
+          "underside"
+        ],
+        "seam": [
+          "metal_seam",
+          "side_seam",
+          "joint",
+          "edge"
+        ],
+        "pull_tab": [
+          "ring",
+          "tab",
+          "opener",
+          "pull"
+        ]
+      },
+      "part_aliases": {},
+      "minimum_evidence": "The photos must show clear, well-lit angles of the entire can body, including the top and bottom lids, to evaluate dents, bulging, or rust.",
+      "notes": "Reviewers should check closely for compromised seals or swelling, which pose safety risks and warrant higher severity.",
+      "learned": true
+    }
+  },
+  "issue_types": {
+    "bulging": {
+      "description": "expansion or outward swelling of the can body or lids due to internal pressure",
+      "default_severity": "high",
+      "related": [
+        "dent"
+      ],
+      "keywords": [
+        "bulge",
+        "swollen",
+        "puffed",
+        "bloated",
+        "expanding"
+      ],
+      "objects": [
+        "food_can"
+      ]
+    },
+    "rust": {
+      "description": "reddish-brown corrosion or oxidation on the metal surface or seams",
+      "default_severity": "medium",
+      "related": [
+        "stain"
+      ],
+      "keywords": [
+        "rust",
+        "oxidation",
+        "corrosion",
+        "rusty",
+        "tarnished"
+      ],
+      "objects": [
+        "food_can"
+      ]
+    }
+  }
+}

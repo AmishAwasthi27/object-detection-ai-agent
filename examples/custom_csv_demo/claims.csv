@@ -1,0 +1,5 @@
+Customer,Item Type,Description,Photo 1,Photo 2
+c-101,Vehicle,"Someone scraped my car in the parking lot, the front bumper is scratched.",../../dataset/images/sample/case_002/img_1.jpg,../../dataset/images/sample/case_002/img_2.jpg
+c-102,Food Can,"One of the tins in my grocery order arrived with a dented rim.",../../dataset/images/sample/case_019/img_1.jpg,
+c-103,,"I ordered wireless headphones but the box only contained paper, the item is missing.",../../dataset/images/sample/case_018/img_1.jpg,../../dataset/images/sample/case_018/img_2.jpg
+c-104,Notebook,"The touchpad of my notebook has a deep scratch now.",../../dataset/images/sample/case_014/img_1.jpg,

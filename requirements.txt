@@ -1,0 +1,6 @@
+google-generativeai>=0.8.0
+python-dotenv>=1.0.1
+opencv-python>=4.9.0
+numpy>=1.26
+langgraph>=0.2.60        # optional: pipeline runs sequentially without it
+huggingface_hub>=0.26.0  # optional: only for the HF fallback provider

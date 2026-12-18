@@ -1,0 +1,460 @@
+{
+  "_comment": "Edit or extend freely. Unknown object types are learned automatically (see code/README.md).",
+  "issue_types": {
+    "glass_shatter": {
+      "description": "glass actually fragmented: pieces missing or fallen out, holes, or caved in",
+      "default_severity": "high",
+      "related": [
+        "crack"
+      ],
+      "keywords": [
+        "shatter",
+        "shattered",
+        "smashed"
+      ]
+    },
+    "crack": {
+      "description": "line fracture(s) in glass, screen, plastic or another rigid material, including spiderweb cracking still in one piece",
+      "default_severity": "medium",
+      "related": [
+        "glass_shatter"
+      ],
+      "keywords": [
+        "crack",
+        "cracked",
+        "cracks",
+        "fractured",
+        "agrietad",
+        "rota la pantalla"
+      ]
+    },
+    "missing_part": {
+      "description": "a part, component or item is absent",
+      "default_severity": "medium",
+      "related": [
+        "broken_part"
+      ],
+      "keywords": [
+        "missing",
+        "came off",
+        "fell off",
+        "falta",
+        "faltan",
+        "gayab"
+      ]
+    },
+    "water_damage": {
+      "description": "visibly wet, soaked, warped/swollen or pulped material from liquid",
+      "default_severity": "medium",
+      "related": [
+        "stain"
+      ],
+      "keywords": [
+        "water damage",
+        "water damaged",
+        "water",
+        "wet",
+        "liquid",
+        "spill",
+        "spilled",
+        "rain",
+        "mojad"
+      ]
+    },
+    "stain": {
+      "description": "discoloration, spots, tide marks or residue (incl. dried spill marks) without physical liquid damage",
+      "default_severity": "low",
+      "related": [
+        "water_damage"
+      ],
+      "keywords": [
+        "stain",
+        "stained",
+        "oil",
+        "oily",
+        "sticky",
+        "mancha",
+        "daag"
+      ]
+    },
+    "crushed_packaging": {
+      "description": "collapsed or caved-in box or packaging",
+      "default_severity": "medium",
+      "related": [
+        "dent"
+      ],
+      "keywords": [
+        "crushed",
+        "crush",
+        "squashed",
+        "caved",
+        "dab gaya",
+        "dabba dab"
+      ],
+      "objects": [
+        "package"
+      ]
+    },
+    "torn_packaging": {
+      "description": "ripped box, wrapping, tape, seal or flap",
+      "default_severity": "medium",
+      "related": [],
+      "keywords": [
+        "torn",
+        "ripped",
+        "tear",
+        "phata",
+        "phati",
+        "opened",
+        "torn open"
+      ],
+      "objects": [
+        "package"
+      ]
+    },
+    "dent": {
+      "description": "deformation of a panel, body, casing or corner",
+      "default_severity": "medium",
+      "related": [
+        "crushed_packaging"
+      ],
+      "keywords": [
+        "dent",
+        "dented",
+        "dents",
+        "hail",
+        "abolladura",
+        "pichka"
+      ]
+    },
+    "scratch": {
+      "description": "surface marks, scrapes, scuffs or paint transfer",
+      "default_severity": "low",
+      "related": [],
+      "keywords": [
+        "scratch",
+        "scratched",
+        "scrape",
+        "scraped",
+        "scuff",
+        "rayon",
+        "rayado",
+        "mark"
+      ]
+    },
+    "broken_part": {
+      "description": "snapped, detached, hanging or structurally failed part",
+      "default_severity": "medium",
+      "related": [
+        "missing_part",
+        "glass_shatter",
+        "crack"
+      ],
+      "keywords": [
+        "broken",
+        "broke",
+        "snapped",
+        "cracked off",
+        "toot",
+        "tuta",
+        "tooti",
+        "roto",
+        "loose",
+        "hanging"
+      ]
+    },
+    "none": {
+      "description": "the relevant part is clearly visible and undamaged",
+      "default_severity": "none",
+      "related": [],
+      "keywords": []
+    },
+    "unknown": {
+      "description": "the issue cannot be determined from the images",
+      "default_severity": "unknown",
+      "related": [],
+      "keywords": []
+    }
+  },
+  "issue_aliases": {
+    "broken": "broken_part",
+    "dented": "dent",
+    "dents": "dent",
+    "scratched": "scratch",
+    "scratches": "scratch",
+    "scuff": "scratch",
+    "cracked": "crack",
+    "cracks": "crack",
+    "shatter": "glass_shatter",
+    "stained": "stain",
+    "water_damaged": "water_damage",
+    "crushed_box": "crushed_packaging",
+    "torn_box": "torn_packaging",
+    "no_issue": "none",
+    "undamaged": "none",
+    "damaged": "broken_part",
+    "damage": "broken_part",
+    "missing": "missing_part",
+    "torn": "torn_packaging",
+    "torn_open": "torn_packaging",
+    "crushed": "crushed_packaging",
+    "liquid_damage": "water_damage",
+    "wet": "water_damage",
+    "water": "water_damage",
+    "shattered": "glass_shatter",
+    "glass_shattered": "glass_shatter",
+    "no_damage": "none",
+    "not_visible": "unknown"
+  },
+  "generic_parts": [
+    "body",
+    "surface",
+    "front",
+    "back",
+    "top",
+    "bottom",
+    "side",
+    "corner",
+    "edge",
+    "screen",
+    "component",
+    "contents",
+    "item"
+  ],
+  "objects": {
+    "car": {
+      "aliases": [
+        "vehicle",
+        "automobile",
+        "sedan",
+        "suv",
+        "truck",
+        "hatchback"
+      ],
+      "parts": {
+        "body": [
+          "body panel",
+          "body",
+          "side of my car",
+          "side of the car"
+        ],
+        "door": [
+          "door",
+          "puerta",
+          "darwaza"
+        ],
+        "fender": [
+          "fender",
+          "wing panel"
+        ],
+        "front_bumper": [
+          "front bumper",
+          "parachoques delantero",
+          "front of the car",
+          "aage ka bumper"
+        ],
+        "headlight": [
+          "headlight",
+          "head light",
+          "headlamp",
+          "faro delantero"
+        ],
+        "hood": [
+          "hood",
+          "bonnet",
+          "capo"
+        ],
+        "quarter_panel": [
+          "quarter panel"
+        ],
+        "rear_bumper": [
+          "rear bumper",
+          "back bumper",
+          "parachoques trasero",
+          "back of the car",
+          "peeche ka bumper"
+        ],
+        "side_mirror": [
+          "side mirror",
+          "wing mirror",
+          "mirror",
+          "espejo"
+        ],
+        "taillight": [
+          "taillight",
+          "tail light",
+          "back light",
+          "rear light",
+          "tail lamp"
+        ],
+        "windshield": [
+          "windshield",
+          "windscreen",
+          "front glass",
+          "parabrisas"
+        ]
+      },
+      "part_aliases": {
+        "front": "front_bumper",
+        "bonnet": "hood",
+        "windscreen": "windshield",
+        "wing_mirror": "side_mirror",
+        "head_light": "headlight",
+        "headlamp": "headlight",
+        "tail_lamp": "taillight",
+        "rear_light": "taillight",
+        "back_bumper": "rear_bumper",
+        "rear": "rear_bumper",
+        "mirror": "side_mirror",
+        "front_glass": "windshield",
+        "back_light": "taillight",
+        "tail_light": "taillight",
+        "panel": "body",
+        "body_panel": "body",
+        "side": "body"
+      },
+      "notes": "If the customer identifies the vehicle (colour, model, plate), images of a different vehicle count as wrong_object."
+    },
+    "laptop": {
+      "aliases": [
+        "notebook",
+        "macbook",
+        "chromebook",
+        "notebook_computer"
+      ],
+      "parts": {
+        "base": [
+          "base",
+          "bottom",
+          "underside"
+        ],
+        "body": [
+          "body",
+          "outer body",
+          "casing",
+          "chassis"
+        ],
+        "corner": [
+          "corner",
+          "esquina"
+        ],
+        "hinge": [
+          "hinge",
+          "bisagra"
+        ],
+        "keyboard": [
+          "keyboard",
+          "keys",
+          "key",
+          "keycaps",
+          "keycap",
+          "teclas",
+          "teclado"
+        ],
+        "lid": [
+          "lid",
+          "top cover",
+          "back cover",
+          "tapa"
+        ],
+        "port": [
+          "usb port",
+          "charging port",
+          "hdmi port",
+          "port"
+        ],
+        "screen": [
+          "screen",
+          "display",
+          "pantalla",
+          "monitor"
+        ],
+        "trackpad": [
+          "trackpad",
+          "touchpad",
+          "touch pad"
+        ]
+      },
+      "part_aliases": {
+        "display": "screen",
+        "touchpad": "trackpad",
+        "panel": "body",
+        "body_panel": "body",
+        "key": "keyboard",
+        "keys": "keyboard",
+        "keycaps": "keyboard",
+        "laptop_corner": "corner",
+        "side": "body",
+        "package_corner": "corner"
+      }
+    },
+    "package": {
+      "aliases": [
+        "box",
+        "parcel",
+        "shipment",
+        "delivery",
+        "carton",
+        "shipping_box"
+      ],
+      "parts": {
+        "box": [
+          "box",
+          "package",
+          "parcel",
+          "cardboard",
+          "carton",
+          "dabba"
+        ],
+        "contents": [
+          "contents",
+          "inside",
+          "missing item",
+          "item inside",
+          "andar"
+        ],
+        "item": [
+          "item",
+          "product"
+        ],
+        "label": [
+          "label",
+          "shipping label",
+          "address label"
+        ],
+        "package_corner": [
+          "corner",
+          "box corner",
+          "package corner",
+          "kona"
+        ],
+        "package_side": [
+          "side of the box",
+          "package side",
+          "side panel",
+          "side"
+        ],
+        "seal": [
+          "seal",
+          "tape",
+          "flap"
+        ]
+      },
+      "part_aliases": {
+        "tape": "seal",
+        "flap": "seal",
+        "shipping_label": "label",
+        "cardboard_box": "box",
+        "items": "item",
+        "package": "box",
+        "carton": "box",
+        "side": "package_side",
+        "inner_item": "item",
+        "product": "item",
+        "corner": "package_corner",
+        "box_corner": "package_corner"
+      },
+      "notes": "For missing contents the inside must be visibly empty or fully unpacked; packing material that could hide the item means the claim cannot be inspected."
+    }
+  }
+}

@@ -1,0 +1,87 @@
+# Development Transcript
+
+## Phase 1 – Problem Analysis
+
+* Reviewed challenge statement and output schema.
+* Analyzed sample_claims.csv.
+* Reverse engineered claim_status logic from labeled examples.
+* Identified key reasoning order:
+
+  1. Verify object
+  2. Verify object part
+  3. Verify visibility
+  4. Verify damage
+  5. Compare claim against evidence
+  6. Produce final verdict
+
+## Phase 2 – System Design
+
+Designed a multi-agent workflow using LangGraph:
+
+* Claim Agent
+* Visual Review Agent
+* History Agent
+* Cross Image Consistency Layer
+* Judge Agent
+* Confidence Validator
+* Output Validator
+
+Images were treated as the primary source of truth.
+
+## Phase 3 – Visual Reasoning
+
+Implemented Gemini Vision integration.
+
+Visual Review Agent performs:
+
+* Object verification
+* Object part identification
+* Damage identification
+* Evidence sufficiency checks
+* Severity estimation
+* Supporting image selection
+
+Added Hugging Face fallback support using Qwen2.5-VL.
+
+## Phase 4 – Calibration
+
+Identified claim extraction issues.
+
+Implemented:
+
+* Customer-only message parsing
+* Rule-assisted damage taxonomy
+* Severity calibration
+* Object-first verification
+* Prompt injection detection
+* Cross-image consistency checks
+
+## Phase 5 – Evaluation
+
+Evaluated on sample_claims.csv.
+
+Generated:
+
+* sample_predictions.csv
+* metrics.json
+* error_analysis.md
+* evaluation_report.md
+
+Analyzed errors and improved prompts and post-processing rules.
+
+## Phase 6 – Final Generation
+
+Generated predictions for all 44 rows in claims.csv.
+
+Produced:
+
+* output.csv
+
+Final solution includes:
+
+* LangGraph orchestration
+* Gemini Vision integration
+* Hugging Face fallback
+* Confidence escalation
+* Vocabulary validation
+* Evaluation pipeline

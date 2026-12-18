@@ -1,0 +1,99 @@
+{
+  "rows": 20,
+  "claim_status_accuracy": 0.8,
+  "issue_type_accuracy": 0.7,
+  "object_part_accuracy": 0.9,
+  "severity_accuracy": 0.6,
+  "evidence_standard_met_accuracy": 1.0,
+  "valid_image_accuracy": 0.9,
+  "supporting_image_ids_accuracy": 0.9,
+  "risk_flags_precision": 0.7857,
+  "risk_flags_recall": 0.8462,
+  "risk_flags_f1": 0.8148,
+  "risk_flags_exact": 0.6,
+  "claim_status_macro_f1": 0.7857,
+  "core_row_accuracy": 0.45,
+  "overall_row_accuracy": 0.45,
+  "usage": {
+    "api_calls": 20,
+    "cache_hits": 20,
+    "failures": 0,
+    "input_tokens": 92827,
+    "output_tokens": 10810,
+    "images_sent": 29,
+    "latency_seconds": 91.17,
+    "avg_latency_seconds": 4.56,
+    "runtime_seconds": 113.49
+  },
+  "runtime_seconds": 113.49,
+  "rows_with_errors": 14,
+  "confusion_tables": {
+    "claim_status": {
+      "supported": {
+        "supported": 12,
+        "contradicted": 1
+      },
+      "contradicted": {
+        "supported": 3,
+        "contradicted": 2
+      },
+      "not_enough_information": {
+        "not_enough_information": 2
+      }
+    },
+    "issue_type": {
+      "dent": {
+        "dent": 3
+      },
+      "scratch": {
+        "dent": 2
+      },
+      "crack": {
+        "crack": 2,
+        "glass_shatter": 1
+      },
+      "broken_part": {
+        "broken_part": 3
+      },
+      "unknown": {
+        "unknown": 3
+      },
+      "stain": {
+        "water_damage": 1
+      },
+      "none": {
+        "scratch": 1,
+        "torn_packaging": 1
+      },
+      "crushed_packaging": {
+        "crushed_packaging": 1
+      },
+      "torn_packaging": {
+        "torn_packaging": 1
+      },
+      "water_damage": {
+        "water_damage": 1
+      }
+    },
+    "severity": {
+      "medium": {
+        "medium": 9,
+        "high": 2
+      },
+      "low": {
+        "medium": 3,
+        "unknown": 1
+      },
+      "unknown": {
+        "unknown": 2
+      },
+      "high": {
+        "high": 1
+      },
+      "none": {
+        "low": 1,
+        "medium": 1
+      }
+    }
+  }
+}
