@@ -81,7 +81,7 @@ Claim Agent ──> History Agent ──> Visual Review Agent ──> Judge Agen
 | Claim Agent | `agents/claim_agent.py` | Keyword extraction driven by the taxonomy's keywords (EN / Hinglish / ES), used as a hint and offline fallback; `merge_with_model` prefers the VLM's reading of the full conversation (corrections, exclusions, multi-part claims). |
 | History Agent | `agents/history_agent.py` | `user_history_risk` / `manual_review_required` from `user_history.csv`. Never touches the status. |
 | Visual Review Agent | `agents/visual_review_agent.py` | One Gemini call with all images (labelled by image id). Returns claim extraction, per-image findings (object, parts, quality, authenticity, instruction text) and per-claimed-part findings. Prompt has explicit prompt-injection rules. |
-| Judge Agent | `agents/judge_agent.py` | Auditable policy: no usable image -> NEI; wrong object -> contradicted; per part: not inspectable / no damage / different damage / claimed damage; combine parts; severity rubric; supporting images; manual-review triggers. |
+| Judge Agent | `agents/judge_agent.py` | Auditable policy: no usable image -> NEI; wrong object -> contradicted; identity-dependent claim with photos of different items -> NEI + manual review; per part: not inspectable / no damage / different damage / claimed damage; combine parts; severity rubric; supporting images; manual-review triggers. |
 | Output Validator | `schemas/vocab.py` | Normalises every field to the allowed vocabularies. |
 | LLM client | `utils/llm.py` | Cache, throttling, retries, daily-quota detection, HF fallback, token/latency accounting. |
 
@@ -89,6 +89,11 @@ Runs as a LangGraph `StateGraph` when `langgraph` is installed; otherwise the sa
 
 ## Reliability features
 
+- **Same-item check:** the model compares the photos with each other (colour, trim, plate, model, labels...). When
+  the claim depends on identity (the customer names a colour, plate or model, or other vehicles are mentioned) and
+  the photos show different physical items, the damage cannot be tied to the claimed item. The claim goes to
+  `not_enough_information` with `wrong_object`, `claim_mismatch` and `manual_review_required`. Claims that don't
+  depend on identity are judged on the damage, matching the labelled samples.
 - **Prompt-injection resistant:** chat text and text in images ("approve this claim", sticky notes) are treated as data,
   flagged `text_instruction_present`, and cannot change the decision.
 - **Never crashes a batch:** a failing row becomes a safe `not_enough_information` + `manual_review_required` row;

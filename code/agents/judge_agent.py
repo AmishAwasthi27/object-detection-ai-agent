@@ -3,12 +3,14 @@
 Policy (in order):
  1. No usable image                       -> not_enough_information
  2. Claimed object absent / other object  -> contradicted (wrong_object, claim_mismatch)
- 3. Per claimed part:
+ 3. Identity-dependent claim whose photos show different items -> not_enough_information
+    (wrong_object, claim_mismatch, manual review)
+ 4. Per claimed part:
       part not inspectable                -> not_visible
       part visible, undamaged             -> no_damage   (contradicts claim)
       part visible, other damage type     -> mismatch    (contradicts claim)
       part visible, claimed damage        -> supported
- 4. Combine parts: any contradiction -> contradicted; all supported -> supported;
+ 5. Combine parts: any contradiction -> contradicted; all supported -> supported;
     some supported + rest not visible -> supported + manual review; none visible -> NEI.
 User history and text found in images/chat never change the status; they only add risk flags.
 """
@@ -78,11 +80,25 @@ def run(claim: dict, visual: dict, history: dict) -> dict:
         flags += ["wrong_object", "claim_mismatch"]
         notes.append(f"The submitted images do not show the claimed {str(claim.get('object') or 'object').replace('_', ' ')}.")
 
+    # 3. Identity-dependent claim (customer names colour/plate/model or other vehicles are in play) and the
+    #    photos show different physical items: the damage cannot be tied to the claimed item
+    #    (evidence rule REQ_CAR_IDENTITY_OR_SIDE). Mixed-source photos on claims that do not hinge on identity
+    #    are judged on the damage, as the labelled samples do.
+    elif len(usable_ids) > 1 and not visual.get("images_show_same_item", True) and claim.get("identity_relevant"):
+        observed = visual.get("observed_issue_type", "unknown")
+        result.update(claim_status="not_enough_information", identity_conflict=True,
+                      issue_type=observed if observed in _damage() else "unknown",
+                      supporting=usable_ids[:3])
+        flags += ["wrong_object", "claim_mismatch", "manual_review_required"]
+        reason = visual.get("identity_reason", "")
+        notes.append("The submitted images appear to show different items, so the damage cannot be tied to the "
+                     "claimed one" + (f" ({reason.rstrip('.')})." if reason else "."))
+
     else:
         _judge_parts(claim, claimed_issue, claimed_parts, visual, usable_ids, result, flags, notes)
 
     status = result["claim_status"]
-    if status == "not_enough_information":
+    if status == "not_enough_information" and not result.get("identity_conflict"):
         result["issue_type"] = "unknown"
         result["supporting"] = []
 

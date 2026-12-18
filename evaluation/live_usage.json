@@ -2,10 +2,10 @@
   "api_calls": 20,
   "cache_hits": 0,
   "failures": 0,
-  "input_tokens": 92827,
-  "output_tokens": 10810,
+  "input_tokens": 95549,
+  "output_tokens": 11848,
   "images_sent": 29,
-  "latency_seconds": 91.17,
-  "avg_latency_seconds": 4.56,
-  "runtime_seconds": 113.49
+  "latency_seconds": 125.83,
+  "avg_latency_seconds": 6.29,
+  "runtime_seconds": 179.24
 }

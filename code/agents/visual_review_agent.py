@@ -17,7 +17,7 @@ from code.utils import llm
 from code.utils.image_quality import assess_image_quality
 from code.utils.io import image_id, project_root, read_csv
 
-PROMPT_VERSION = "v5"
+PROMPT_VERSION = "v6"
 
 
 def run(row: dict, keyword_claim: dict, image_paths: list[Path], evidence_requirements: list[dict]) -> dict:
@@ -92,6 +92,10 @@ e.g. colour), which parts are visible, is the claimed part visible clearly enoug
 quality problems (blur, crop/obstruction, glare/low light, wrong angle), and authenticity problems
 (screenshot / photo of a screen / watermark / stock or catalog image -> non_original_image;
 edited, pasted-on, AI-generated or physically implausible damage -> possible_manipulation).
+Then compare the images with each other: do they all show the SAME physical item? Check identifying details
+(vehicle colour, body style, trim, wheels, plate, background; device model, colour, stickers; box size, labels).
+Two different vehicles/devices/boxes of the same type are NOT the same item. A close-up and a wide shot of one
+item ARE the same item. If you cannot tell (e.g. a single image), answer true.
 
 STEP C - For each claimed part give a finding:
 - part_visible: the part can be inspected well enough to tell if the claimed damage is there. For missing
@@ -143,6 +147,8 @@ Return ONLY a JSON object with exactly this shape:
     {{"part": "", "part_visible": true, "observed_issue": "", "matches_claim": true, "evidence_image_ids": [""], "notes": ""}}
   ],
   "object_present": true,
+  "images_show_same_item": true,
+  "identity_reason": "<short: which details match or differ between images>",
   "detected_object": "<the object type actually shown, snake_case>",
   "observed_issue_type": "<issue on the most relevant part>",
   "observed_part": "<the most relevant part: the claimed part, or the part where the conflicting damage is>",
@@ -250,6 +256,8 @@ def normalize(raw: dict, row: dict, image_paths: list[Path], quality: dict[str, 
         "images": images,
         "part_findings": findings,
         "object_present": _bool(raw.get("object_present"), True),
+        "images_show_same_item": _bool(raw.get("images_show_same_item"), True),
+        "identity_reason": str(raw.get("identity_reason") or "").strip(),
         "detected_object": TAXONOMY.resolve_object(raw.get("detected_object")) if raw.get("detected_object") else "unknown",
         "observed_issue_type": TAXONOMY.normalize_issue(raw.get("observed_issue_type"), claim_object),
         "observed_part": TAXONOMY.normalize_part(raw.get("observed_part"), claim_object),

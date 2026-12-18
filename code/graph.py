@@ -44,6 +44,7 @@ def visual_review_node(state: ReviewState) -> ReviewState:
     visual = visual_review_agent.run(row, state["claim"], state["image_paths"], state["evidence_requirements"])
     claim = claim_agent.merge_with_model(state["claim"], visual.get("model_claim"), row["claim_object"])
     claim["object"] = row.get("_object") or row["claim_object"]
+    claim["identity_relevant"] = claim_agent.identity_relevant(row["user_claim"])
     return {"visual": visual, "claim": claim}
 
 

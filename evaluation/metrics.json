@@ -2,58 +2,59 @@
   "rows": 20,
   "claim_status_accuracy": 0.8,
   "issue_type_accuracy": 0.7,
-  "object_part_accuracy": 0.9,
-  "severity_accuracy": 0.6,
-  "evidence_standard_met_accuracy": 1.0,
+  "object_part_accuracy": 0.95,
+  "severity_accuracy": 0.65,
+  "evidence_standard_met_accuracy": 0.95,
   "valid_image_accuracy": 0.9,
-  "supporting_image_ids_accuracy": 0.9,
-  "risk_flags_precision": 0.7857,
-  "risk_flags_recall": 0.8462,
-  "risk_flags_f1": 0.8148,
-  "risk_flags_exact": 0.6,
-  "claim_status_macro_f1": 0.7857,
-  "core_row_accuracy": 0.45,
-  "overall_row_accuracy": 0.45,
+  "supporting_image_ids_accuracy": 0.95,
+  "risk_flags_precision": 0.75,
+  "risk_flags_recall": 0.8276,
+  "risk_flags_f1": 0.7869,
+  "risk_flags_exact": 0.5,
+  "claim_status_macro_f1": 0.7296,
+  "core_row_accuracy": 0.55,
+  "overall_row_accuracy": 0.55,
   "usage": {
     "api_calls": 20,
     "cache_hits": 20,
     "failures": 0,
-    "input_tokens": 92827,
-    "output_tokens": 10810,
+    "input_tokens": 95549,
+    "output_tokens": 11848,
     "images_sent": 29,
-    "latency_seconds": 91.17,
-    "avg_latency_seconds": 4.56,
-    "runtime_seconds": 113.49
+    "latency_seconds": 125.83,
+    "avg_latency_seconds": 6.29,
+    "runtime_seconds": 179.24
   },
-  "runtime_seconds": 113.49,
+  "runtime_seconds": 179.24,
   "rows_with_errors": 14,
   "confusion_tables": {
     "claim_status": {
       "supported": {
-        "supported": 12,
-        "contradicted": 1
+        "supported": 12
+      },
+      "not_enough_information": {
+        "contradicted": 1,
+        "not_enough_information": 2
       },
       "contradicted": {
         "supported": 3,
         "contradicted": 2
-      },
-      "not_enough_information": {
-        "not_enough_information": 2
       }
     },
     "issue_type": {
       "dent": {
         "dent": 3
       },
-      "scratch": {
-        "dent": 2
+      "broken_part": {
+        "dent": 1,
+        "broken_part": 3
       },
       "crack": {
         "crack": 2,
         "glass_shatter": 1
       },
-      "broken_part": {
-        "broken_part": 3
+      "scratch": {
+        "dent": 1
       },
       "unknown": {
         "unknown": 3
@@ -77,15 +78,16 @@
     },
     "severity": {
       "medium": {
-        "medium": 9,
-        "high": 2
-      },
-      "low": {
-        "medium": 3,
-        "unknown": 1
+        "medium": 10,
+        "high": 1
       },
       "unknown": {
+        "medium": 1,
         "unknown": 2
+      },
+      "low": {
+        "medium": 2,
+        "unknown": 1
       },
       "high": {
         "high": 1

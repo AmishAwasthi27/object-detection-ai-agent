@@ -12,6 +12,20 @@ import re
 
 from code.schemas.taxonomy import AUTO, TAXONOMY
 
+_COLOURS = r"red|blue|black|white|silver|grey|gray|green|yellow|orange|brown|gold|golden|maroon|beige|purple|pink|navy"
+_IDENTITY_RE = re.compile(
+    rf"\b(?:{_COLOURS})\b|\b(?:colou?r|licen[cs]e plate|number plate|plate number|registration|make and model|"
+    r"model number|serial number|which (?:car|vehicle|laptop|device|box|package)|"
+    r"other (?:car|vehicle|laptop|device)s?|same (?:car|vehicle|laptop|device|box|package))\b",
+    re.IGNORECASE,
+)
+
+
+def identity_relevant(user_claim: str) -> bool:
+    """True when the conversation identifies the specific item (colour, plate, model, "which/other vehicle")."""
+    return bool(_IDENTITY_RE.search(user_claim or ""))
+
+
 _CUSTOMER_RE = re.compile(r"(?:Customer|User|Claimant)\s*:\s*([^|]+)", flags=re.IGNORECASE)
 
 

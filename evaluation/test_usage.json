@@ -1,11 +1,11 @@
 {
-  "api_calls": 44,
+  "api_calls": 4,
   "cache_hits": 0,
   "failures": 0,
-  "input_tokens": 224199,
-  "output_tokens": 26791,
-  "images_sent": 82,
-  "latency_seconds": 243.93,
-  "avg_latency_seconds": 5.54,
-  "rows": 44
+  "input_tokens": 18987,
+  "output_tokens": 2398,
+  "images_sent": 6,
+  "latency_seconds": 18.46,
+  "avg_latency_seconds": 4.61,
+  "rows": 4
 }
